@@ -1,5 +1,25 @@
-You can follow the documentation on the Tailwind CSS website to install it: https://tailwindcss.com/docs/installation  
-Basically, you don't need to use any `<style>` tags or write any selectors like in CSS. Instead you go straight to the element you want to give a certain styling and give it a class. Writing the previously shown style in Tailwind CSS would look something like this:  
+You can follow the documentation on the Tailwind CSS website to install this CSS framework: https://tailwindcss.com/docs/installation  
+Basically, you don't need to use any `<style>` tags or write any selectors here like in CSS. Instead you go straight to the element you want to give a certain styling and give it a class. Writing the CSS shown on the Vue page in Tailwind CSS would look something like this:  
+
+**Standard CSS**
+```vue 
+<style>
+button {
+  background-color: lightgrey;
+  margin: 20px 0;
+  padding: 5px 30px;
+  border-radius: 10px;
+}
+
+div section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100px;
+}
+</style>
+```
+**Tailwind CSS**
 ```vue
 <template>
   <div>
