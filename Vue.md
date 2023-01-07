@@ -1,3 +1,4 @@
+### The basics
 One of the frameworks I'll be talking about is Vue. Vue is a Javascript framework that can be used to build UI interfaces through the use of components. The structure of Vue files is very similar to HTML files in that it consists of elements. Just like how you can write elements, scripts and styles in HTML, you have a `<template>`, `<script>` and `<style>` in Vue. The order of the tags is a matter of preference, so anything works.  
 Inside the `<style>` you write any styling as you would with a normal CSS file. In the `<script>` you write any functions you need to show the data in `<template>`. Then in the `<template>` you write normal HTML with the variable containing whatever data you want to display.  
 In Vue, you work with something called reactivity. In a nutshell, reactivity means that a variable is always kept up-to-date. If a value in a reactive function changes, the function is automatically rerun and the end result is instantly updated in the template.  
@@ -62,3 +63,31 @@ The page should now look something like this:
 
 This styling is written as standard CSS, so there's not much to explain here. Usually when using frameworks, you don't write a lot of CSS. Instead, you use CSS frameworks like Tailwind CSS to style elements. Since this isn't a very complicated CSS framework, I'll explain how this works on [this page.](https://github.com/MaylinnK/frameworks/wiki/Tailwind)
 
+### Computed properties
+In Vue, there's something called computed properties. These properties are similar to the randoNumber property in that they're reactive, but instead of using a static function call to change a reactive value, it uses a reactive function. When using `computed()`, any actions happening inside will automatically be rerun when a value inside changes. To demonstrate this, let's add another variable called `rounded`. This variable will show the rounded version of the randomly generated number.  
+```vue
+<script>
+import { ref, computed } from 'vue'
+export default {
+  name: 'RandomNumberGenerator',
+  setup() {
+    const randoNumber = ref()
+    function rng() {
+      randoNumber.value = Math.random()
+    }
+    const rounded = computed(() => {
+      return Math.round(randoNumber.value * 100) / 100
+    })
+    return {
+      randoNumber,
+      rounded,
+      rng,
+    }
+  },
+}
+</script>
+```
+First we import the `computed()` so we can use it. We create a new variable called `rounded` and define it using `computed()`. The external value used in this computed property is `randoNumber`, so whenever this number changes, `rounded` will be rerun. Now whenever the button is pressed, a new value is generated, showing both the exact number and the new rounded number. Theres just one little issue left, which is that the rounded value has no number to round if you haven't clicked the button yet, so it shows NaN.  
+![Schermafbeelding 2023-01-07 180219](https://user-images.githubusercontent.com/74138768/211162246-a2d90166-7e42-466a-ae17-499116546981.png)
+
+This can be fixed by using conditional rendering. Similar to how you can use an if-statement in Javascript for conditional functions, in frameworks you can use them for conditionally rendering certain elements in the template too. 
