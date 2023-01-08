@@ -90,4 +90,19 @@ export default {
 First we import the `computed()` so we can use it. We create a new variable called `rounded` and define it using `computed()`. The external value used in this computed property is `randoNumber`, so whenever this number changes, `rounded` will be rerun. Now whenever the button is pressed, a new value is generated, showing both the exact number and the new rounded number. Theres just one little issue left, which is that the rounded value has no number to round if you haven't clicked the button yet, so it shows NaN.  
 ![Schermafbeelding 2023-01-07 180219](https://user-images.githubusercontent.com/74138768/211162246-a2d90166-7e42-466a-ae17-499116546981.png)
 
-This can be fixed by using conditional rendering. Similar to how you can use an if-statement in Javascript for conditional functions, in frameworks you can use them for conditionally rendering certain elements in the template too. 
+This can be fixed by using conditional rendering. Similar to how you can use an if-statement in Javascript for conditional functions, in frameworks you can use them for conditionally rendering certain elements in the template. 
+```vue
+<template>
+  <div>
+    <nav-bar />
+    <section class="flex flex-col items-center mt-24">
+      <h1>Random number generator</h1>
+      <button class="bg-lightgrey my-5 py-1.5 px-7 rounded-3xl" @click="rng">
+        Generate
+      </button>
+      <p>{{ randoNumber }}</p>
+      <p v-if="randoNumber" class="mt-4">Rounded value: {{ rounded }}</p>
+    </section>
+  </div>
+</template>
+```
