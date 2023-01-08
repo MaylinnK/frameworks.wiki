@@ -29,7 +29,6 @@ Next we use the previously imported ref() to define the `randoNumber` variable. 
 ```vue
 <template>
   <div>
-    <nav-bar />
     <section>
       <h1>Random number generator</h1>
       <button @click="rng">Generate</button>
@@ -94,7 +93,6 @@ This can be fixed by using conditional rendering. Similar to how you can use an 
 ```vue
 <template>
   <div>
-    <nav-bar />
     <section class="flex flex-col items-center mt-24">
       <h1>Random number generator</h1>
       <button class="bg-lightgrey my-5 py-1.5 px-7 rounded-3xl" @click="rng">
@@ -105,4 +103,78 @@ This can be fixed by using conditional rendering. Similar to how you can use an 
     </section>
   </div>
 </template>
+```  
+By using the v-if with a condition, this element is only loaded if the condition is true. Just like normal if-statements, theres also a `v-if-else` and a `v-else`. In this case, because the condition is not true until the button is pressed and `randoNumber` gains a value, the rounded value isn't shown until then.
+
+### Props and components
+The last thing I'll be explaining about Vue is importing components with props. Props, short for properties, is basically data you sent from one component/page to a child component. In this case, we'll be moving the rounded number into its own child component and send the randomly generated number to it as a prop.
+
+```vue
+<template>
+  <div>
+    <p v-if="randoNumber" class="mt-4">Rounded value: {{ rounded }}</p>
+  </div>
+</template>
+<script lang="ts">
+import { computed } from 'vue'
+export default {
+  name: 'RandomNumberGenerator',
+  props: {
+    randoNumber: {
+      type: Number,
+      default: null,
+    },
+  },
+  setup(props) {
+    const rounded = computed(() => {
+      return Math.round(props.randoNumber * 100) / 100
+    })
+    return {
+      rounded,
+    }
+  },
+}
+</script>
 ```
+Moving the code for the rounded variable over to a different component will look something like this. With the `props: {}` you load in whatever props are sent to this component. You give them to the `setup()` as parameter, then you can use them like any other variable. Note that even though props are reactive and can be used in the template, you don't need to add `.value` at the end of them like with normal reactive variables, so we can remove that. Once thats done, we can import this component in the page file from before.
+
+```vue
+<template>
+  <div>
+    <nav-bar />
+    <section class="flex flex-col items-center mt-24">
+      <h1>Random number generator</h1>
+      <button class="bg-lightgrey my-5 py-1.5 px-7 rounded-3xl" @click="rng">
+        Generate
+      </button>
+      <p>{{ randoNumber }}</p>
+      <random-number-generator :rando-number="randoNumber" />
+    </section>
+  </div>
+</template>
+
+<script>
+import { ref } from 'vue'
+import RandomNumberGenerator from '../components/RandomNumberGenerator.vue'
+export default {
+  name: 'RandomNumberPage',
+  components: {
+    RandomNumberGenerator,
+  },
+  setup() {
+    const randoNumber = ref()
+    function rng() {
+      randoNumber.value = Math.random()
+    }
+
+    return {
+      randoNumber,
+      rng,
+    }
+  },
+}
+</script>
+```
+Here you see the component we created is being imported. After registering it as a component, we can use it in the template. To give the random number to the component, we have to bind it. The long way to write this would be `v-bind:rando-number: randoNumber`, but usually we use the shorthand method, which is just `:rando-number: randoNumber`. This way the component will be loaded in the same way as before. Dividing things into seperate components like this will keep your project organized and accessible when working in a team.
+
+These are some of the basics of how to use Vue to build interfaces. There are more things to learn about it like for example lifecyle hooks, watchers and bindings, but those are also documented quite well in the Vue documentation.
