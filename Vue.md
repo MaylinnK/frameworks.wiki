@@ -177,4 +177,4 @@ export default {
 ```
 Here you see the component we created is being imported. After registering it as a component, we can use it in the template. To give the random number to the component, we have to bind it. The long way to write this would be `v-bind:rando-number: randoNumber`, but usually we use the shorthand method, which is just `:rando-number: randoNumber`. This way the component will be loaded in the same way as before. Dividing things into seperate components like this will keep your project organized and accessible when working in a team.
 
-These are some of the basics of how to use Vue to build interfaces. There are more things to learn about it like for example lifecyle hooks, watchers and bindings, but those are also documented quite well in the Vue documentation.
+These are some of the basics of how to use Vue to build interfaces. There are more things to learn about it like for example lifecyle hooks, watchers and bindings, but those are also documented quite well in the official Vue documentation.
