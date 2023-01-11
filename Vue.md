@@ -24,7 +24,7 @@ Let's try it out with some simple code.
 ```  
 Going through the code, the first thing that happens is importing the ref() from vue. This is necessary to use it later. `export default()` is where we will write the functions and component definitions, starting with the latter. As we're working on a random number generator component, that's what the `name:` will be.  
 Inside the `setup()` is where the functions will go. Basically, anything written in here will be run as a normal JS script.  
-Next we use the previously imported ref() to define the `randoNumber` variable. This makes the variable reactive. Reactive variables are accessed through varName.value, which is pretty important when trying to modify the contents of the variable. This is something we do in the next function. The function `rng()` randomly generates a new number updates the randoNumber value with it. That's it for the Vue script, next we can start writing the HTML in the template to show the number.
+Next we use the previously imported ref() to define the `randoNumber` variable. This makes the variable reactive. Reactive variables are accessed through varName.value, which is pretty important when trying to modify the contents of the variable. This is something we do in the next function. The function `rng()` randomly generates a new number and updates the randoNumber value with it. That's it for the Vue script, next we can start writing the HTML in the template to show the number.
 
 ```vue
 <template>
@@ -57,13 +57,13 @@ div section {
 }
 </style>
 ```
-The page should now look something like this:  
+The generator should now look something like this:  
 ![Schermafbeelding 2023-01-06 095051](https://user-images.githubusercontent.com/74138768/210967590-959765f8-d080-4d4c-9f44-bb386d3d58ad.png)
 
 This styling is written as standard CSS, so there's not much to explain here. Usually when using frameworks, you don't write a lot of CSS. Instead, you use CSS frameworks like Tailwind CSS to style elements. Since this isn't a very complicated CSS framework, I'll explain how this works on [this page.](https://github.com/MaylinnK/frameworks/wiki/Tailwind)
 
 ### Computed properties
-In Vue, there's something called computed properties. These properties are similar to the randoNumber property in that they're reactive, but instead of using a static function call to change a reactive value, it uses a reactive function. When using `computed()`, any actions happening inside will automatically be rerun when a value inside changes. To demonstrate this, let's add another variable called `rounded`. This variable will show the rounded version of the randomly generated number.  
+In Vue, there's something called computed properties. These properties are similar to the randoNumber property in that they're reactive, but instead of using a static function call to change a reactive value, it uses a reactive function. When using `computed()`, any actions happening inside will automatically be rerun when a reactive value inside changes. To demonstrate this, let's add another variable called `rounded`. This variable will show the rounded version of the randomly generated number.  
 ```vue
 <script>
 import { ref, computed } from 'vue'
@@ -107,8 +107,9 @@ This can be fixed by using conditional rendering. Similar to how you can use an 
 By using the v-if with a condition, this element is only loaded if the condition is true. Just like normal if-statements, theres also a `v-if-else` and a `v-else`. In this case, because the condition is not true until the button is pressed and `randoNumber` gains a value, the rounded value isn't shown until then.
 
 ### Props and components
-The last thing I'll be explaining about Vue is importing components with props. Props, short for properties, is basically data you sent from one component/page to a child component. In this case, we'll be moving the rounded number into its own child component and send the randomly generated number to it as a prop.
+The last thing I'll be explaining Vue is importing components with props. Props, short for properties, is basically data you send from one component/page to a child component. In this case, we'll be moving the rounded number into its own child component and send the randomly generated number to it as a prop.
 
+**RoundedNumber.vue**
 ```vue
 <template>
   <div>
@@ -118,7 +119,7 @@ The last thing I'll be explaining about Vue is importing components with props. 
 <script lang="ts">
 import { computed } from 'vue'
 export default {
-  name: 'RandomNumberGenerator',
+  name: 'RoundedNumber',
   props: {
     randoNumber: {
       type: Number,
@@ -148,18 +149,18 @@ Moving the code for the rounded variable over to a different component will look
         Generate
       </button>
       <p>{{ randoNumber }}</p>
-      <random-number-generator :rando-number="randoNumber" />
+      <rounded-number :rando-number="randoNumber" />
     </section>
   </div>
 </template>
 
 <script>
 import { ref } from 'vue'
-import RandomNumberGenerator from '../components/RandomNumberGenerator.vue'
+import RoundedNumber from '../components/RoundedNumber.vue'
 export default {
   name: 'RandomNumberPage',
   components: {
-    RandomNumberGenerator,
+    RoundedNumber,
   },
   setup() {
     const randoNumber = ref()
