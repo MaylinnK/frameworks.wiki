@@ -67,3 +67,22 @@ export default Rng;
 The result in the browser is the same, it's largely a matter of preference which method you use. The class method used to be superior due to functions not being able to use hooks like useState(), but this was changed with an update so now both can use it. The differences between the two are quite small, but still worth mentioning. 
 - Functions tend to be shorter to write, which helps readability and accessibility.  
 - Classes can use the `extends` keyword, which lets you extend variables and functions in the class scope to child components. Functions however only allow use of inner variables inside the function.
+
+Because we set a default state for `count`, it doesn't show NaN on initial load, instead it just shows 0. With a random number generator though, this 0 doesn't mean anything so let's still hide it until the value is generated with the button.  
+```js
+render() {
+    return (
+      <div>
+        <h1>Random number generator</h1>
+        <button onClick={() => this.setState({ count: Math.random() })}>
+          Generate
+        </button>
+        {this.state.count !== 0 && <p>{this.state.count}</p>}
+      </div>
+    );
+  }
+```
+In this block we basically create a condition that checks if `count` is not 0. The last part is an expression, which returns if the initial condition was true. If not, this part is skipped. Now it won't show the 0 anymore.
+
+### Components  
+Lastly, let's add the rounded number to the generator. Just like with the Vue example, we'll do this with 
