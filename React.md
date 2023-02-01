@@ -63,5 +63,7 @@ class Rng extends React.Component {
 }
 
 export default Rng;
-
 ```
+The result in the browser is the same, it's largely a matter of preference which method you use. The class method used to be superior due to functions not being able to use hooks like useState(), but this was changed with an update so now both can use it. The differences between the two are quite small, but still worth mentioning. 
+- Functions tend to be shorter to write, which helps readability and accessibility.  
+- Classes can use the `extends` keyword, which lets you extend variables and functions in the class scope to child components. Functions however only allow use of inner variables inside the function.
