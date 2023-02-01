@@ -6,3 +6,4 @@ To follow this documentation, it helps to have some basic experience with:
 - HTML
 - CSS
 - JS
+- Node/npm
