@@ -1,0 +1,1 @@
+We've talked a little about both Vue and React now. They serve similar purposes, but have some pretty big differences in how to use them.
