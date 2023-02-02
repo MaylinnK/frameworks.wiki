@@ -106,7 +106,7 @@ This can be fixed by using conditional rendering. Similar to how you can use an 
 ```  
 By using the v-if with a condition, this element is only loaded if the condition is true. Just like normal if-statements, theres also a `v-if-else` and a `v-else`. In this case, because the condition is not true until the button is pressed and `randoNumber` gains a value, the rounded value isn't shown until then.
 
-### Props and components
+### Components & props
 The last thing I'll be explaining Vue is importing components with props. Props, short for properties, is basically data you send from one component/page to a child component. In this case, we'll be moving the rounded number into its own child component and send the randomly generated number to it as a prop.
 
 **RoundedNumber.vue**
