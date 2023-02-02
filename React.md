@@ -120,9 +120,9 @@ render() {
         <button onClick={() => this.setState({ count: Math.random() })}>
           Generate
         </button>
-        {this.state.count !== 0 && <p>{this.state.count}</p>}
+        {count !== 0 && <><p>{count}</p><Rounded number={count} /></>}
       </div>
     );
   }
 ```
-In this block we basically create a condition that checks if `count` is not 0. The last part is an expression, which returns if the initial condition was true. If not, this part is skipped. Now it won't show the 0 anymore.
+In this block we basically create a condition that checks if `count` is not 0. The last part is an expression, which returns if the initial condition was true. If not, this part is skipped. The empty tags around the expression are used to group the two elements into one single expression. Now it won't show the two numbers anymore.
