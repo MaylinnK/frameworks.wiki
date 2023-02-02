@@ -68,7 +68,50 @@ The result in the browser is the same, it's largely a matter of preference which
 - Functions tend to be shorter to write, which helps readability and accessibility.  
 - Classes can use the `extends` keyword, which lets you extend variables and functions in the class scope to child components. Functions however only allow use of inner variables inside the function.
 
-Because we set a default state for `count`, it doesn't show NaN on initial load, instead it just shows 0. With a random number generator though, this 0 doesn't mean anything so let's still hide it until the value is generated with the button.  
+### Components  
+Lastly, let's add the rounded number to the generator. Just like with the Vue example, we'll do this with a seperate component. We'll be working with the function method again from now on to keep things more organized.
+
+**Rounded.js**
+```js
+import React from "react";
+
+function Rounded(props) {
+  const roundedNmb = Math.round(props.number * 100) / 100;
+
+  return (
+    <div>
+      <p>{roundedNmb}</p>
+    </div>
+  );
+}
+
+export default Rounded;
+```
+Here we create a new `Rounded` component that takes the number generated and rounds it. Most of this code speaks for itself, the `props` is what will contain the number generated in the parent file. `Math.round` is used to round the number, then this value is returned in a `<p>`.  
+Next thing we need to do is to load this component and pass the number to it. This will happen in the previous file.  
+
+```js
+import React, { useState } from "react";
+import Rounded from "./Rounded";
+
+function Rng() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h1>Random number generator</h1>
+      <button onClick={() => setCount(Math.random())}>Generate</button>
+      <p>{count}</p>
+      <Rounded number={count} />
+    </div>
+  );
+}
+
+export default Rng;
+```
+First we have to import the component to this file, then we can return it anywhere as a JSX tag. We pass the prop to it as `number`. When doing so, the `number` will be added to the `prop` parameter in Rounded.js, so to access it, we need to do `props.number`.  
+The generator should now properly show the rounded number whenever a new number is generated.  
+Because we set a default state for `count`, the rounded value here doesn't show NaN on initial load, instead it just shows 0. When the initial load is always going to be 0 though, this doesn't really add much value, so lets hide both these numbers until the button is pressed and a new value is generated
 ```js
 render() {
     return (
@@ -83,7 +126,3 @@ render() {
   }
 ```
 In this block we basically create a condition that checks if `count` is not 0. The last part is an expression, which returns if the initial condition was true. If not, this part is skipped. Now it won't show the 0 anymore.
-
-### Components  
-### Components  
-Lastly, let's add the rounded number to the generator. Just like with the Vue example, we'll do this with a seperate component. We'll be working with the function method again from now on to keep things more organized.
