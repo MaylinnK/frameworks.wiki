@@ -85,4 +85,5 @@ render() {
 In this block we basically create a condition that checks if `count` is not 0. The last part is an expression, which returns if the initial condition was true. If not, this part is skipped. Now it won't show the 0 anymore.
 
 ### Components  
-Lastly, let's add the rounded number to the generator. Just like with the Vue example, we'll do this with 
+### Components  
+Lastly, let's add the rounded number to the generator. Just like with the Vue example, we'll do this with a seperate component. We'll be working with the function method again from now on to keep things more organized.
