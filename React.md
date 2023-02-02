@@ -68,7 +68,7 @@ The result in the browser is the same, it's largely a matter of preference which
 - Functions tend to be shorter to write, which helps readability and accessibility.  
 - Classes can use the `extends` keyword, which lets you extend variables and functions in the class scope to child components. Functions however only allow use of inner variables inside the function.
 
-### Components  
+### Components & props  
 Lastly, let's add the rounded number to the generator. Just like with the Vue example, we'll do this with a seperate component. We'll be working with the function method again from now on to keep things more organized.
 
 **Rounded.js**
