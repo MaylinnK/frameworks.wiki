@@ -126,3 +126,5 @@ render() {
   }
 ```
 In this block we basically create a condition that checks if `count` is not 0. The last part is an expression, which returns if the initial condition was true. If not, this part is skipped. The empty tags around the expression are used to group the two elements into one single expression. Now it won't show the two numbers anymore.
+
+This was a short tutorial about the basics of React. Again, there's much more to learn about this but you can find the documentation about it online.  
